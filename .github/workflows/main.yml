@@ -35,8 +35,16 @@ jobs:
           adb version
           sdkmanager --version
 
-      - name: Grant Gradle Permission
-        run: chmod +x gradlew
+- name: Check Gradle Wrapper
+  run: |
+    ls -la
+    if [ -f "./gradlew" ]; then
+      chmod +x ./gradlew
+      echo "Gradle Wrapper found"
+    else
+      echo "ERROR: gradlew file not found"
+      exit 1
+    fi
 
       - name: Build APK
         run: ./gradlew assembleDebug --no-daemon
